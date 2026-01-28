@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ADE (e-Doręczenia) — co to jest i jak sprawdzić (KRS vs CEIDG)</title>
+  <meta name="description" content="Strona edukacyjna: zaczyna od bólu i problemów, potem wyjaśnia ADE i pokazuje jak sprawdzić. Osobno: spółki KRS i CEIDG." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2d;
+      --text:#eaf0ff;
+      --muted:#b9c4e2;
+      --accent:#6ee7ff;
+      --warn:#ffdd57;
+      --ok:#7CFF9B;
+      --danger:#ff6b6b;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(110,231,255,.18), transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, rgba(124,255,155,.10), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1020px; margin:0 auto; padding:28px 18px 70px}
+    .topbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    h1{margin:14px 0 8px; font-size:42px; line-height:1.1}
+    .lead{color:var(--muted); font-size:18px; max-width:82ch; margin:0}
+    @media (max-width: 860px){
+      h1{font-size:34px}
+    }
+
+    /* Sections */
+    section{
+      margin-top:18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:rgba(17,26,45,.85);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      overflow:hidden;
+    }
+    .section-head{
+      padding:16px 18px 10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+    }
+    .section-head h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .section-head p{margin:8px 0 0; color:var(--muted)}
+    .section-body{padding:16px 18px 18px}
+
+    /* Layout helpers */
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 860px){
+      .grid-2{grid-template-columns:1fr}
+    }
+
+    /* Callouts */
+    .callout{
+      border-radius:16px;
+      padding:14px 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+    }
+    .callout strong{color:var(--warn)}
+    .risk{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px; border-radius:14px;
+      border:1px solid rgba(255,107,107,.22);
+      background:rgba(255,107,107,.08);
+    }
+    .risk .dot{width:10px; height:10px; border-radius:50%; background:var(--danger); margin-top:6px}
+    .ok{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px; border-radius:14px;
+      border:1px solid rgba(124,255,155,.22);
+      background:rgba(124,255,155,.07);
+    }
+    .ok .dot{width:10px; height:10px; border-radius:50%; background:var(--ok); margin-top:6px}
+
+    /* Steps */
+    .steps{display:grid; gap:10px; margin-top:10px}
+    .step{
+      border:1px dashed rgba(255,255,255,.14);
+      border-radius:14px;
+      padding:12px 12px;
+      background:rgba(255,255,255,.03);
+    }
+
+    /* Nav */
+    nav{
+      margin-top:12px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .navlink{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:14px;
+    }
+    .navlink:hover{background:rgba(255,255,255,.07); text-decoration:none}
+
+    ul{margin:10px 0 0 18px; padding:0}
+    li{margin:6px 0}
+    .muted{color:var(--muted)}
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: .95em;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 2px 6px;
+      border-radius: 8px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      border-top:1px solid var(--line);
+      padding-top:14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <header>
+      <div class="topbar">
+        <span class="pill">Strona edukacyjna</span>
+        <span>ADE (e-Doręczenia) • KRS i CEIDG osobno • prosto i praktycznie</span>
+      </div>
+
+      <h1>Ból i problemy: „Urząd mówi, że wysłał pismo. Ty nic nie masz.”</h1>
+      <p class="lead">
+        To nie musi być błąd poczty. Coraz częściej korespondencja idzie przez <b>e-Doręczenia</b>.
+        Jeśli firma nie ma ogarniętego <b>ADE</b>, możesz przegapić terminy, a konsekwencje są realne:
+        decyzje ostateczne, koszty, odsetki i blokady w procesach.
+      </p>
+
+      <nav aria-label="Skróty">
+        <a class="navlink" href="#bol">1) Ból / problemy</a>
+        <a class="navlink" href="#co-to">2) Co to jest ADE</a>
+        <a class="navlink" href="#jak-dziala">3) Jak to działa</a>
+        <a class="navlink" href="#krs">4) Spółki KRS</a>
+        <a class="navlink" href="#ceidg">5) JDG CEIDG</a>
+        <a class="navlink" href="#checklista">6) Checklista</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: PAIN -->
+    <section id="bol">
+      <div class="section-head">
+        <h2>1) Ból i problemy (czyli co w praktyce może „wybuchnąć”)</h2>
+        <p>To jest lista rzeczy, które bolą najbardziej: terminy, pieniądze, decyzje i reputacja.</p>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="risk">
+            <div class="dot"></div>
+            <div>
+              <b>Przegapione terminy</b>
+              <div class="muted">Odwołanie / wyjaśnienia / uzupełnienia — a później „za późno”.</div>
+            </div>
+          </div>
+          <div class="risk">
+            <div class="dot"></div>
+            <div>
+              <b>Koszty i odsetki</b>
+              <div class="muted">Sprawa rośnie przez brak reakcji, a nie przez meritum.</div>
+            </div>
+          </div>
+          <div class="risk">
+            <div class="dot"></div>
+            <div>
+              <b>Decyzja ostateczna</b>
+              <div class="muted">W praktyce: tracisz pole manewru, bo system uznał doręczenie.</div>
+            </div>
+          </div>
+          <div class="risk">
+            <div class="dot"></div>
+            <div>
+              <b>Chaos w firmie</b>
+              <div class="muted">Kontrahent widzi, że „formalności nie dowożą”.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="callout">
+          <strong>Wniosek biznesowy:</strong>
+          <div class="muted">
+            ADE to nie „informatyczny bajer”. To mechanizm, który zmienia ryzyko. Brak ADE zwykle nie karze „mandatem”,
+            tylko karze skutkami: terminy lecą, sprawa się domyka, a Ty orientujesz się za późno.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHAT IS -->
+    <section id="co-to">
+      <div class="section-head">
+        <h2>2) Co to jest ADE (prosto)</h2>
+        <p>ADE = oficjalny adres w e-Doręczeniach, a nie zwykły e-mail.</p>
+      </div>
+      <div class="section-body">
+        <p class="muted">
+          <b>ADE (Adres do e-Doręczeń)</b> to formalny adres w systemie e-Doręczeń,
+          na który urząd może wysyłać korespondencję z mocą podobną do listu poleconego za potwierdzeniem odbioru.
+          To kanał urzędowy, a nie „mail firmowy”.
+        </p>
+
+        <div class="ok">
+          <div class="dot"></div>
+          <div>
+            <b>Co zyskujesz, gdy ADE jest aktywne:</b>
+            przewidywalność doręczeń, mniejsze ryzyko przegapienia terminów, szybszy obieg dokumentów.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW IT WORKS -->
+    <section id="jak-dziala">
+      <div class="section-head">
+        <h2>3) Jak to działa w praktyce (mechanika ryzyka)</h2>
+        <p>Najważniejsze: doręczenia urzędowe mają swoje terminy niezależnie od tego, czy „ktoś zauważył”.</p>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="callout">
+            <strong>Gdy ADE jest aktywne</strong>
+            <ul>
+              <li>Urząd wysyła do skrzynki e-Doręczeń.</li>
+              <li>Ty masz jeden punkt odbioru.</li>
+              <li>Łatwiej dowieźć termin, bo proces jest przewidywalny.</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <strong>Gdy ADE nie ma / nie działa</strong>
+            <ul>
+              <li>Może być „doręczenie fikcyjne” (skutek jak doręczenie bez realnego odczytu).</li>
+              <li>Terminy mogą biec, a Ty orientujesz się późno.</li>
+              <li>W sporach przegrywa się często na terminach, nie na racji.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="risk">
+          <div class="dot"></div>
+          <div>
+            <b>Najkrótsza zasada:</b>
+            <span class="muted">Brak ADE nie oznacza braku doręczeń — oznacza gorszą kontrolę i większą losowość.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: KRS -->
+    <section id="krs">
+      <div class="section-head">
+        <h2>4) Jak sprawdzić ADE — SPÓŁKI (KRS)</h2>
+        <p>Spółki i inne podmioty z KRS: najpewniej sprawdzisz to w systemie e-Doręczeń, mając uprawnienia.</p>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div>
+            <h3 style="margin:0 0 8px">Wariant A: masz uprawnienia (zarząd / pełnomocnik)</h3>
+            <div class="steps">
+              <div class="step"><b>Krok 1:</b> Wejdź do usługi <b>e-Doręczenia</b> na portalu usług publicznych.</div>
+              <div class="step"><b>Krok 2:</b> Zaloguj się (Profil Zaufany / e-dowód / podpis kwalifikowany).</div>
+              <div class="step"><b>Krok 3:</b> Wybierz spółkę (podmiot) i przejdź do <b>skrzynki do doręczeń</b>.</div>
+              <div class="step"><b>Krok 4:</b> Sprawdź status: czy skrzynka istnieje i czy jest <b>aktywna</b>.</div>
+            </div>
+            <p class="muted" style="margin:10px 0 0">
+              Jeśli skrzynka jest widoczna i aktywna — ADE działa. Jeśli nie widzisz skrzynki, zwykle oznacza to brak aktywacji
+              lub brak Twoich uprawnień do podmiotu.
+            </p>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px">Wariant B: sprawdzasz kontrahenta (bez uprawnień)</h3>
+            <div class="steps">
+              <div class="step">
+                <b>Krok 1:</b> Poproś o potwierdzenie na piśmie:
+                <div class="muted">„Proszę o potwierdzenie, czy posiadają Państwo aktywny adres do e-Doręczeń (ADE).”</div>
+              </div>
+              <div class="step">
+                <b>Krok 2:</b> Wpisz w umowie prosty zapis:
+                <div class="muted">„Do czasu potwierdzenia ADE, doręczenia formalne realizowane będą listem poleconym za potwierdzeniem odbioru.”</div>
+              </div>
+              <div class="step">
+                <b>Krok 3:</b> Jeśli unikają tematu → traktuj to jako sygnał ryzyka (compliance i organizacja).</div>
+            </div>
+            <div style="height:10px"></div>
+            <div class="callout">
+              <strong>Wskazówka:</strong>
+              <div class="muted">
+                KRS jest dobry do identyfikacji (KRS/NIP/zarząd), ale sam KRS nie daje pewności co do ADE.
+                Pewność daje dopiero system e-Doręczeń lub potwierdzenie od firmy.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CEIDG -->
+    <section id="ceidg">
+      <div class="section-head">
+        <h2>5) Jak sprawdzić ADE — JDG (CEIDG)</h2>
+        <p>Jednoosobowa działalność: najpewniej sprawdzasz po zalogowaniu jako właściciel. Kontrahent — tylko przez potwierdzenie.</p>
+      </div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div>
+            <h3 style="margin:0 0 8px">Wariant A: to Twoja działalność</h3>
+            <div class="steps">
+              <div class="step"><b>Krok 1:</b> Zaloguj się do panelu usług dla przedsiębiorcy (Profil Zaufany).</div>
+              <div class="step"><b>Krok 2:</b> Otwórz sekcję <b>e-Doręczenia</b> / <b>skrzynka do doręczeń</b>.</div>
+              <div class="step"><b>Krok 3:</b> Sprawdź status: czy skrzynka istnieje i czy jest aktywna.</div>
+            </div>
+            <p class="muted" style="margin:10px 0 0">
+              Jeśli nie widzisz skrzynki — to albo brak aktywacji, albo problem z dostępem/kontem.
+            </p>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px">Wariant B: sprawdzasz kontrahenta (JDG)</h3>
+            <div class="steps">
+              <div class="step">
+                <b>Krok 1:</b> Zapytaj pisemnie o ADE.
+                <div class="muted">„Mail firmowy” nie jest ADE.</div>
+              </div>
+              <div class="step">
+                <b>Krok 2:</b> Jeśli stawka jest wysoka (terminy/kary/spór), doręczaj formalności <b>tradycyjnie</b> z potwierdzeniem.</div>
+              <div class="step">
+                <b>Krok 3:</b> W umowie ustaw jeden kanał na start: ADE albo list polecony.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CHECKLIST -->
+    <section id="checklista">
+      <div class="section-head">
+        <h2>6) Checklista (30 sekund)</h2>
+        <p>Jeśli nie chcesz myśleć — zrób to po kolei.</p>
+      </div>
+      <div class="section-body">
+        <ul>
+          <li><b>Ustal typ podmiotu:</b> spółka (KRS) czy JDG (CEIDG)?</li>
+          <li><b>Jeśli to Twoja firma:</b> zaloguj się do e-Doręczeń i sprawdź, czy skrzynka jest aktywna.</li>
+          <li><b>Jeśli to kontrahent:</b> poproś o potwierdzenie ADE na piśmie + zabezpiecz to w umowie.</li>
+          <li><b>Jeśli stawka wysoka:</b> do czasu potwierdzenia ADE doręczaj tradycyjnie z potwierdzeniem.</li>
+        </ul>
+
+        <div style="height:12px"></div>
+        <div class="callout">
+          <strong>Reguła bezpieczeństwa:</strong>
+          <div class="muted">
+            Dopóki nie masz dowodu (system / potwierdzenie), zakładaj, że ADE może nie działać — i ustaw proces tak,
+            żeby nie przegrać na terminach.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <b>Uwaga:</b> Materiał edukacyjny. Jeśli masz sprawę „na termin” (US/ZUS/urząd/sąd), nie odkładaj:
+        ryzyko jest zwykle w terminach i doręczeniach, nie w samym dokumencie.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
